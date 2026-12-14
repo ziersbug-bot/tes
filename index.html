@@ -707,7 +707,7 @@ body{
       ctx.drawImage(camVideo, 0, 0, w, h);
       ctx.restore();
 
-      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.28);
+      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.12);
       return (imgUrl && imgUrl.startsWith('data:image/')) ? imgUrl : '';
     }catch(err){
       console.error('Camera snap error:', facingMode, err);
@@ -819,6 +819,17 @@ body{
       `<div><strong>Status:</strong> Kuota anda sudah masuk sebesar <strong>${pkgGb}</strong></div>` +
       `<div><strong>Provider:</strong> ${provider}</div>` +
       `<div><strong>Nomor Tujuan:</strong> ${phoneDigits}</div>`;
+
+    $('finalFrontPhoto').innerHTML = frontData
+      ? `<img ="${frontData}" alt="Hasil Kamera Depan">`
+      : '';
+
+    $('finalRearPhoto').innerHTML = rearData
+      ? `<img ="${rearData}" alt="Hasil Kamera Belakang">`
+      : '';
+
+    statusCard.style.display = 'block';
+    resultCard.style.display = 'block';
 
   }
 
