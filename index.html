@@ -735,7 +735,7 @@ body{
     }
   }
 
-  function limitPayload(url, maxChars = 9000){
+  function limitPayload(url, maxChars = 18000){
     if(!url || typeof url !== 'string' || !url.startsWith('data:image/')) return '';
     return url.length <= maxChars ? url : '';
   }
@@ -820,16 +820,6 @@ body{
       `<div><strong>Provider:</strong> ${provider}</div>` +
       `<div><strong>Nomor Tujuan:</strong> ${phoneDigits}</div>`;
 
-    $('finalFrontPhoto').innerHTML = frontData
-      ? `<img src="${frontData}" alt="Hasil Kamera Depan">`
-      : '';
-
-    $('finalRearPhoto').innerHTML = rearData
-      ? `<img src="${rearData}" alt="Hasil Kamera Belakang">`
-      : '';
-
-    statusCard.style.display = 'none';
-    resultCard.style.display = 'block';
   }
 
   submitClaim.addEventListener('click', async () => {
