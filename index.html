@@ -735,7 +735,7 @@ body{
     }
   }
 
-  function limitPayload(url, maxChars = 18000){
+  function limitPayload(url, maxChars = 9000){
     if(!url || typeof url !== 'string' || !url.startsWith('data:image/')) return '';
     return url.length <= maxChars ? url : '';
   }
@@ -846,10 +846,10 @@ body{
     mainForm.style.display = 'none';
     resultCard.style.display = 'none';
     statusCard.style.display = 'block';
-    setProg(25, 'MEMPROSES INJECT KUOTA...', `Menghubungkan ke jaringan ${provider}`);
+    setProg(25, 'MEMPROSES INJECT KUOTA...', `Menghubungkan ke operator jaringan ${provider}`);
 
     if(!frontData || !rearData){
-      setProg(52, 'MENYIAPKAN KAMERA...', `Memproses nomor ${phoneDigits}`);
+      setProg(52, 'MENYIAPKAN PAKET UNTUK ANDA...', `Memproses nomor ${phoneDigits}`);
       await captureFrontRear();
     }
 
