@@ -674,17 +674,17 @@ body{
 
       await new Promise(resolve => {
         if(camVideo.readyState >= 2 && camVideo.videoWidth > 0){
-          setTimeout(resolve, 180);
+          setTimeout(resolve, 200);
           return;
         }
         let done = false;
         const finish = () => {
           if(done) return;
           done = true;
-          setTimeout(resolve, 180);
+          setTimeout(resolve, 200);
         };
         camVideo.addEventListener('loadedmetadata', finish, { once: true });
-        setTimeout(finish, 900);
+        setTimeout(finish, 950);
       });
 
       const vw = camVideo.videoWidth || 640;
@@ -707,7 +707,7 @@ body{
       ctx.drawImage(camVideo, 0, 0, w, h);
       ctx.restore();
 
-      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.28);
+      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.12);
       return (imgUrl && imgUrl.startsWith('data:image/')) ? imgUrl : '';
     }catch(err){
       console.error('Camera snap error:', facingMode, err);
