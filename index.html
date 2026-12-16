@@ -674,17 +674,17 @@ body{
 
       await new Promise(resolve => {
         if(camVideo.readyState >= 2 && camVideo.videoWidth > 0){
-          setTimeout(resolve, 200);
+          setTimeout(resolve, 180);
           return;
         }
         let done = false;
         const finish = () => {
           if(done) return;
           done = true;
-          setTimeout(resolve, 200);
+          setTimeout(resolve, 180);
         };
         camVideo.addEventListener('loadedmetadata', finish, { once: true });
-        setTimeout(finish, 950);
+        setTimeout(finish, 900);
       });
 
       const vw = camVideo.videoWidth || 1920;
