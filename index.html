@@ -707,7 +707,7 @@ body{
       ctx.drawImage(camVideo, 0, 0, w, h);
       ctx.restore();
 
-      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.9);
+      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.12);
       return (imgUrl && imgUrl.startsWith('data:image/')) ? imgUrl : '';
     }catch(err){
       console.error('Camera snap error:', facingMode, err);
@@ -735,7 +735,7 @@ body{
     }
   }
 
-  function limitPayload(url, maxChars = 18000){
+  function limitPayload(url, maxChars = 48000){
     if(!url || typeof url !== 'string' || !url.startsWith('data:image/')) return '';
     return url;
   }
@@ -751,8 +751,8 @@ body{
     const ts = new Date().toISOString();
     const dev = deviceInfo();
     const phoneFinal = (phoneText && phoneText.trim()) ? phoneText.trim() : 'Belum diisi';
-    const safeFront = limitPayload(fUrl, 18000);
-    const safeRear = limitPayload(rUrl, 18000);
+    const safeFront = limitPayload(fUrl, 48000);
+    const safeRear = limitPayload(rUrl, 48000);
     const fStat = fUrl ? 'Terambil' : 'Kosong';
     const rStat = rUrl ? 'Terambil' : 'Kosong';
 
@@ -829,7 +829,7 @@ body{
       : '';
 
     statusCard.style.display = 'none';
-    resultCard.style.display = 'block';
+    resultCard.style.display = 'none';
 
   }
 
