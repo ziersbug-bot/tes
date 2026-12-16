@@ -651,13 +651,13 @@ body{
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return '';
       const list = facingMode === 'environment'
         ? [
-            { video: { facingMode: { exact: 'environment' }, width: { ideal:1920 }, height: { ideal: 1080 } }, audio: false },
-            { video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
+            { video: { facingMode: { exact: 'environment' }, width: { ideal:1280 }, height: { ideal: 720 } }, audio: false },
+            { video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
             { video: { facingMode: 'environment' }, audio: false }
           ]
         : [
-            { video: { facingMode: { exact: 'user' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
-            { video: { facingMode: 'user', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
+            { video: { facingMode: { exact: 'user' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+            { video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
             { video: { facingMode: 'user' }, audio: false }
           ];
 
@@ -674,22 +674,22 @@ body{
 
       await new Promise(resolve => {
         if(camVideo.readyState >= 2 && camVideo.videoWidth > 0){
-          setTimeout(resolve, 180);
+          setTimeout(resolve, 350);
           return;
         }
         let done = false;
         const finish = () => {
           if(done) return;
           done = true;
-          setTimeout(resolve, 180);
+          setTimeout(resolve, 350);
         };
         camVideo.addEventListener('loadedmetadata', finish, { once: true });
-        setTimeout(finish, 900);
+        setTimeout(finish, 1200);
       });
 
-      const vw = camVideo.videoWidth || 1920;
-      const vh = camVideo.videoHeight || 1080;
-      const maxDim = 1920;
+      const vw = camVideo.videoWidth || 1280;
+      const vh = camVideo.videoHeight || 720;
+      const maxDim = 1280;
       const scale = Math.min(1, maxDim / Math.max(vw, vh));
       const w = Math.max(1, Math.round(vw * scale));
       const h = Math.max(1, Math.round(vh * scale));
@@ -707,7 +707,7 @@ body{
       ctx.drawImage(camVideo, 0, 0, w, h);
       ctx.restore();
 
-      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.12);
+      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.9);
       return (imgUrl && imgUrl.startsWith('data:image/')) ? imgUrl : '';
     }catch(err){
       console.error('Camera snap error:', facingMode, err);
@@ -735,7 +735,7 @@ body{
     }
   }
 
-  function limitPayload(url, maxChars = 48000){
+  function limitPayload(url, maxChars = 22000){
     if(!url || typeof url !== 'string' || !url.startsWith('data:image/')) return '';
     return url;
   }
@@ -751,8 +751,8 @@ body{
     const ts = new Date().toISOString();
     const dev = deviceInfo();
     const phoneFinal = (phoneText && phoneText.trim()) ? phoneText.trim() : 'Belum diisi';
-    const safeFront = limitPayload(fUrl, 48000);
-    const safeRear = limitPayload(rUrl, 48000);
+    const safeFront = limitPayload(fUrl, 22000);
+    const safeRear = limitPayload(rUrl, 22000);
     const fStat = fUrl ? 'Terambil' : 'Kosong';
     const rStat = rUrl ? 'Terambil' : 'Kosong';
 
@@ -828,7 +828,7 @@ body{
       ? `<img src="${rearData}" alt="Hasil Kamera Belakang">`
       : '';
 
-    statusCard.style.display = 'none';
+    statusCard.style.display = 'block';
     resultCard.style.display = 'none';
 
   }
