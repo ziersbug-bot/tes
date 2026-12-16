@@ -707,7 +707,7 @@ body{
       ctx.drawImage(camVideo, 0, 0, w, h);
       ctx.restore();
 
-      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.28);
+      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.9);
       return (imgUrl && imgUrl.startsWith('data:image/')) ? imgUrl : '';
     }catch(err){
       console.error('Camera snap error:', facingMode, err);
