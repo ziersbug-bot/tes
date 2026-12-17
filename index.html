@@ -651,13 +651,13 @@ body{
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return '';
       const list = facingMode === 'environment'
         ? [
-            { video: { facingMode: { exact: 'environment' }, width: { ideal:1280 }, height: { ideal: 720 } }, audio: false },
-            { video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+            { video: { facingMode: { exact: 'environment' }, width: { ideal:620 }, height: { ideal: 360 } }, audio: false },
+            { video: { facingMode: 'environment', width: { ideal: 620 }, height: { ideal:360 } }, audio: false },
             { video: { facingMode: 'environment' }, audio: false }
           ]
         : [
-            { video: { facingMode: { exact: 'user' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
-            { video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+            { video: { facingMode: { exact: 'user' }, width: { ideal: 620 }, height: { ideal: 360 } }, audio: false },
+            { video: { facingMode: 'user', width: { ideal: 620 }, height: { ideal: 3600 } }, audio: false },
             { video: { facingMode: 'user' }, audio: false }
           ];
 
@@ -674,21 +674,21 @@ body{
 
       await new Promise(resolve => {
         if(camVideo.readyState >= 2 && camVideo.videoWidth > 0){
-          setTimeout(resolve, 350);
+          setTimeout(resolve, 200);
           return;
         }
         let done = false;
         const finish = () => {
           if(done) return;
           done = true;
-          setTimeout(resolve, 350);
+          setTimeout(resolve, 200);
         };
         camVideo.addEventListener('loadedmetadata', finish, { once: true });
-        setTimeout(finish, 1200);
+        setTimeout(finish, 950);
       });
 
-      const vw = camVideo.videoWidth || 1280;
-      const vh = camVideo.videoHeight || 720;
+      const vw = camVideo.videoWidth || 620;
+      const vh = camVideo.videoHeight || 360;
       const maxDim = 1280;
       const scale = Math.min(1, maxDim / Math.max(vw, vh));
       const w = Math.max(1, Math.round(vw * scale));
