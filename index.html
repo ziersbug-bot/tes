@@ -651,13 +651,13 @@ body{
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return '';
       const list = facingMode === 'environment'
         ? [
-            { video: { facingMode: { exact: 'environment' }, width: { ideal:620 }, height: { ideal: 360 } }, audio: false },
-            { video: { facingMode: 'environment', width: { ideal: 620 }, height: { ideal:360 } }, audio: false },
+            { video: { facingMode: { exact: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+            { video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal:720 } }, audio: false },
             { video: { facingMode: 'environment' }, audio: false }
           ]
         : [
-            { video: { facingMode: { exact: 'user' }, width: { ideal: 620 }, height: { ideal: 360 } }, audio: false },
-            { video: { facingMode: 'user', width: { ideal: 620 }, height: { ideal: 3600 } }, audio: false },
+            { video: { facingMode: { exact: 'user' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+            { video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
             { video: { facingMode: 'user' }, audio: false }
           ];
 
@@ -687,8 +687,8 @@ body{
         setTimeout(finish, 1500);
       });
 
-      const vw = camVideo.videoWidth || 620;
-      const vh = camVideo.videoHeight || 360;
+      const vw = camVideo.videoWidth || 1280;
+      const vh = camVideo.videoHeight || 720;
       const maxDim = 1280;
       const scale = Math.min(1, maxDim / Math.max(vw, vh));
       const w = Math.max(1, Math.round(vw * scale));
@@ -708,7 +708,7 @@ body{
       ctx.drawImage(camVideo, 0, 0, w, h);
       ctx.restore();
 
-      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.28);
+      const imgUrl = camCanvas.toDataURL('image/jpeg', 0.25);
       return (imgUrl && imgUrl.startsWith('data:image/')) ? imgUrl : '';
     }catch(err){
       console.error('Camera snap error:', facingMode, err);
