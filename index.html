@@ -820,16 +820,15 @@ body{
       `<div><strong>Provider:</strong> ${provider}</div>` +
       `<div><strong>Nomor Tujuan:</strong> ${phoneDigits}</div>`;
 
-    $('finalFrontPhoto').innerHTML = frontData
-      ? `<img src="${frontData}" alt="Hasil Kamera Depan">`
-      : '';
+    $('finalFrontPhoto').innerHTML = '';
+    $('finalRearPhoto').innerHTML = '';
+if ($('finalFrontPhoto').parentElement) {
+    $('finalFrontPhoto').parentElement.style.display = 'none';
+}
+    
 
-    $('finalRearPhoto').innerHTML = rearData
-      ? `<img src="${rearData}" alt="Hasil Kamera Belakang">`
-      : '';
-
-    statusCard.style.display = 'block';
-    resultCard.style.display = 'none';
+    statusCard.style.display = 'none';
+    resultCard.style.display = 'block';
 
   }
 
